@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brother–Sister Bonding Trip · Oct 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16203a;--ink2:#28324f;--paper:#f6f3ec;--card:#fff;
+    --amber:#e6a335;--amber-deep:#bd7714;--sky:#2f7d8c;--sky-soft:#e2eef0;
+    --coral:#d9614a;--line:#ded7c8;--muted:#6c7488;--good:#3f7a4f;--jpn:#c0455b;
+    --c-out:#2f7d8c;--c-porto:#e6a335;--c-wed:#bd7714;--c-home:#d9614a;--c-jpn:#c0455b;--c-solo:#bdb7a8;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:150px}
+  .wrap{max-width:580px;margin:0 auto;padding:0 16px}
+  a{color:var(--sky);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+  header{background:var(--ink);color:var(--paper);border-radius:0 0 24px 24px;padding:26px 0;position:relative;overflow:hidden}
+  header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:22px 22px;opacity:.6}
+  .kicker{position:relative;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2rem;line-height:1.02;margin:7px 0 4px;position:relative}
+  h1 .b{color:var(--amber)}
+  .sub1{position:relative;font-size:.98rem;color:#cdd3e0;font-weight:600}
+  .meta{position:relative;font-size:.85rem;color:#aeb6c8;margin-top:12px;border-top:1px dashed rgba(255,255,255,.18);padding-top:11px}
+  .meta b{color:#fff}
+  .summary-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:13px;background:var(--amber);color:#3a2a08;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer}
+  .summary-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  section{margin-top:18px}
+  .head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .dot{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.78rem;color:#fff;background:var(--sky);width:23px;height:23px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .head h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.18rem;font-weight:700}
+  .head .when{font-size:.76rem;color:var(--muted);margin-left:auto;text-align:right;white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
+  .card.porto{background:linear-gradient(180deg,#fbf4e5,#f7ebd2);border-color:#ecdcb6}
+  .card.tokyo{border-color:#e6c2ca;background:linear-gradient(180deg,#fff,#fdf2f4)}
+  .card.jasononly{opacity:.6}
+  .jbadge{font-size:.72rem;font-weight:700;color:var(--coral);background:#fbe9e4;border-radius:8px;padding:5px 9px;margin-bottom:11px;display:inline-block}
+  .leg{display:flex;align-items:center;gap:11px;justify-content:center;margin:11px auto;padding:9px 14px;max-width:92%;background:#eef0ee;border:1px dashed #c8cdc9;border-radius:11px}
+  .leg .ic{font-size:1rem}
+  .leg .tx{font-size:.8rem;line-height:1.25}.leg .tx b{font-weight:700}.leg .tx small{display:block;color:var(--muted)}
+  .seg{display:flex;background:#ece7da;border-radius:11px;padding:4px;gap:4px}
+  .seg.sm button{font-size:.8rem;padding:8px 4px}
+  .seg button{flex:1;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:600;color:var(--muted);padding:10px 6px;border-radius:8px;transition:.15s}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .seg button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .seg .hint{display:block;font-weight:500;font-size:.66rem;opacity:.8;margin-top:2px}
+  .flabel{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;display:block}
+  .field{margin-top:14px}
+  select{width:100%;font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2316203a' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  select:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+  .cityhead{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .cityhead .emoji{font-size:1.4rem}
+  .cityhead .nm{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.12rem}
+  .cityhead .nm small{display:block;font-family:'Inter';font-weight:500;font-size:.74rem;color:var(--muted)}
+  .desc{font-size:.82rem;color:var(--ink2);margin:0 0 10px;font-style:italic}
+  .stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;width:max-content}
+  .stepper button{border:0;background:var(--paper);width:38px;height:38px;font-size:1.2rem;font-weight:700;color:var(--ink);cursor:pointer}
+  .stepper button:disabled{opacity:.3;cursor:default}
+  .stepper .val{min-width:62px;text-align:center;font-weight:700;font-size:.9rem}
+  .nightsrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .nightsrow .lab{font-size:.82rem;color:var(--ink2)}
+  .hotelrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem;margin-top:13px;padding-top:12px;border-top:1px dashed var(--line)}
+  .hotelrow .est{font-weight:700;font-variant-numeric:tabular-nums}
+  .collapse{display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-family:inherit;font-size:.86rem;font-weight:700;color:var(--ink);cursor:pointer;margin-top:13px}
+  .collapse .cval{color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+  .collapse .cval.has{color:var(--good)}
+  .collapse i{font-style:normal;font-size:.7rem}
+  .acts{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+  .act{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;font-family:inherit;transition:.12s}
+  .act:hover{border-color:#c7bfa9}
+  .act .box{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #c2bba8;display:grid;place-items:center;font-size:.8rem;color:#fff}
+  .act .an{flex:1}.act .an b{font-size:.86rem;font-weight:700}.act .an small{display:block;color:var(--muted);font-size:.76rem}
+  .act .ap{font-weight:700;font-size:.84rem;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .act.on{border-color:var(--good);background:#f0f6f1}.act.on .box{background:var(--good);border-color:var(--good)}.act.on .ap{color:var(--good)}
+  .act:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .legcost{margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline}
+  .legcost .k{font-size:.8rem;color:var(--muted)}
+  .legcost .v{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.2rem}
+  .legcost .v.muted{color:var(--coral);font-size:.92rem}
+  .porto .ph{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.08rem}
+  .porto p{font-size:.84rem;color:#7a6536;margin-top:4px}
+  .porto .amt{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.5rem;color:var(--amber-deep);margin-top:9px}
+  .opt{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:11px}
+  .opt .tx{flex:1}.opt .tx strong{font-size:.9rem}.opt .tx small{display:block;color:var(--muted);font-size:.77rem;margin-top:2px}.opt .tx small b{color:var(--ink2)}
+  .switch{position:relative;width:48px;height:28px;flex:none}.switch input{opacity:0;width:0;height:0}
+  .slider{position:absolute;inset:0;background:#cfc8b8;border-radius:999px;transition:.18s;cursor:pointer}
+  .slider:before{content:"";position:absolute;height:22px;width:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.18s}
+  input:checked+.slider{background:var(--good)}input:checked+.slider:before{transform:translateX(20px)}
+  input:focus-visible+.slider{outline:2px solid var(--sky);outline-offset:2px}
+  .endhome{font-size:.85rem;color:var(--ink2);background:#eef4f0;border:1px solid #cfe3d6;border-radius:11px;padding:12px 14px;margin-top:11px}
+  .endhome b{color:var(--good)}
+  .breakdown{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+  .grp{padding:12px 0;border-bottom:1px solid #efebe0}.grp:last-child{border-bottom:0}
+  .grp>.gh{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem}.grp>.gh .gv{font-variant-numeric:tabular-nums}
+  .grp .line{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:5px}.grp .line .lv{font-variant-numeric:tabular-nums}
+  .grand{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px}
+  .grand .gk{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.05rem}
+  .grand .gvv{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .month{margin-bottom:16px}.month:last-child{margin-bottom:0}
+  .month h3{font-family:'Bricolage Grotesque';font-size:1rem;font-weight:700;margin-bottom:8px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .dow{font-size:.62rem;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase}
+  .cell{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.74rem;font-weight:600;color:var(--muted);background:#f3efe5}
+  .cell.empty{background:transparent}.cell.trip{color:#fff}.cell .em{font-size:.7rem;line-height:1;margin-top:1px}
+  .cell.out{background:var(--c-out)}.cell.porto{background:var(--c-porto)}.cell.wed{background:var(--c-wed);box-shadow:inset 0 0 0 2px #fff}.cell.home{background:var(--c-home)}.cell.jpn{background:var(--c-jpn)}.cell.solo{background:var(--c-solo)}
+  .legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;font-size:.74rem;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .tl{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+  .tcard{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .tcard.solo{opacity:.7}
+  .tcard .photo{position:relative;width:118px;flex:none;background:linear-gradient(135deg,var(--sky),#1d5562);display:flex;align-items:flex-end}
+  .tcard.porto .photo{background:linear-gradient(135deg,var(--amber),var(--amber-deep))}
+  .tcard.wed .photo{background:linear-gradient(135deg,#f0c14b,var(--amber-deep))}
+  .tcard.home .photo{background:linear-gradient(135deg,var(--coral),#a8442f)}
+  .tcard.jpn .photo{background:linear-gradient(135deg,#d76e82,var(--jpn))}
+  .tcard.solo .photo{background:linear-gradient(135deg,#bdb7a8,#9a937f)}
+  .tcard .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tcard .photo .pe{position:relative;font-size:1.6rem;margin:8px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+  .tcard .body{padding:11px 13px;flex:1;min-width:0}
+  .tcard .dchip{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sky)}
+  .tcard.porto .dchip,.tcard.wed .dchip{color:var(--amber-deep)}.tcard.home .dchip{color:var(--coral)}.tcard.jpn .dchip{color:var(--jpn)}.tcard.solo .dchip{color:#857e6b}
+  .tcard .tnm{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.02rem;margin:1px 0}
+  .tcard .tsub{font-size:.78rem;color:var(--muted)}
+  .tcard .tacts{font-size:.76rem;color:var(--good);margin-top:5px;font-weight:600}
+  .note{font-size:.78rem;color:var(--muted);background:var(--sky-soft);border:1px solid #cfe1e4;border-radius:11px;padding:11px 13px;margin-top:11px}
+  .disclaimer{font-size:.73rem;color:var(--muted);text-align:center;margin:22px 6px 6px}
+  .foot{text-align:center;font-size:1.3rem;margin-top:4px;opacity:.5}
+  .total-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(22,32,58,.28)}
+  .ti{max-width:580px;margin:0 auto;padding:13px 20px 17px;position:relative}
+  .ti:before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background-image:linear-gradient(90deg,rgba(255,255,255,.4) 50%,transparent 50%);background-size:8px 1px}
+  .tf{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .tf .cap{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  .tf .you{font-family:'Bricolage Grotesque';font-weight:800;font-size:2.2rem;line-height:1;margin-top:3px}
+  .tf .rt{text-align:right;font-size:.78rem;color:#aeb6c8;line-height:1.35}.tf .rt b{display:block;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.15rem;color:#fff}
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(16,20,30,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto}
+  .modal.show{display:flex}
+  .sheet{background:var(--paper);max-width:460px;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .sheet .sh-top{background:var(--ink);color:#fff;padding:20px;position:relative}
+  .sheet .sh-top .k{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  .sheet .sh-top h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.4rem;line-height:1.05;margin:4px 0 2px}
+  .sheet .sh-top .d{font-size:.85rem;color:#cdd3e0}
+  .sheet .closex{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.15);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+  .sheet .sh-body{padding:18px 20px 22px}
+  .srow{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid #e6e0d2}
+  .srow .sd{flex:none;width:92px;font-size:.72rem;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+  .srow.wed .sd{color:var(--amber-deep)}.srow.home .sd{color:var(--coral)}.srow.jpn .sd{color:var(--jpn)}.srow.porto .sd{color:var(--amber-deep)}
+  .srow .si b{font-size:.95rem;font-weight:700}.srow .si small{display:block;color:var(--muted);font-size:.78rem}
+  .stot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:2px solid var(--ink)}
+  .stot .sk{font-family:'Bricolage Grotesque';font-weight:700}
+  .stot .sv{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.7rem}
+  .smeta{font-size:.8rem;color:var(--ink2);margin-top:4px}
+  .sfine{font-size:.7rem;color:var(--muted);margin-top:12px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">October 2026 · around the world</div>
+  <h1>Brother–Sister<br><span class="b">Bonding Trip</span></h1>
+  <div class="sub1">…with a stop at Cameron + Monna's wedding 🥂</div>
+  <div class="meta" id="meta"></div>
+  <button class="summary-btn" data-action="summary">📋 See trip summary</button>
+</div></header>
+
+<div class="wrap">
+  <div class="note">The wedding in <b>Porto (Oct 8–11)</b> is our anchor. Build the trip around it, then use the <b>"Melissa flies home after"</b> control to see her cost if she does only part of it — she can peel off after the wedding or any later stop while Jason keeps going.</div>
+  <div id="app"></div>
+  <section><div class="head"><span class="dot">📅</span><h2>Our trip, on a calendar</h2></div><div class="cal" id="calendar"></div></section>
+  <section><div class="head"><span class="dot">$</span><h2>Melissa's full breakdown</h2><span class="when" id="perlabel">per person</span></div><div class="breakdown" id="breakdown"></div></section>
+  <p class="disclaimer" id="disc"></p>
+  <div class="foot">✈️ · 🏰 · 🥂 · ⛩️</div>
+</div>
+
+<div class="total-bar"><div class="ti"><div class="tf">
+  <div><div class="cap">Melissa · per person</div><div class="you" id="you">$0</div></div>
+  <div class="rt" id="rt"></div>
+</div></div></div>
+
+<div class="modal" id="modal"><div class="sheet">
+  <div class="sh-top"><button class="closex" data-action="closeSummary" aria-label="Close">✕</button>
+    <div class="k">Trip summary</div><h3>Brother–Sister<br>Bonding Trip</h3><div class="d" id="sumDates"></div></div>
+  <div class="sh-body" id="sumBody"></div>
+</div></div>
+
+<script>
+/* ESTIMATES — Oct 2026 shoulder season, USD per person. Pulled Jun 2026
+   (Google Flights, Expedia, Kayak, hotel indexes). Planning ballpark, not quotes.
+   No alcohol-focused activities. Edit values below freely. */
+const SMF_PREMIUM=130, LA_HOP=99, PORTO_FIX=350, PORTO_XFER=20, BAG_FEE=35;
+const INS_BASE=120, INS_TOKYO=40, ESIM_EU=20, ESIM_JP=15, TOKYO_MAX=3;
+
+const C = {
+  lisbon:{e:"🇵🇹",nm:"Lisbon",co:"Portugal",sh:"Lisbon",ph:"lisbon,portugal",desc:"Hilly coastal capital — tiled facades, custard tarts, and yellow trams.",transLAX:430,intra:45,taH:12,taStop:false,pH:1.4,s3:120,s4:200,s5:360,daily:50,taxi:20,
+    acts:[["Belém Tower & Jerónimos","riverside icons + custard tarts",15],["Tram 28 day pass","rattle through Alfama's hills",8],["São Jorge Castle","ramparts over the whole city",17],["Sintra day trip","fairytale Pena Palace",40]]},
+  madrid:{e:"🇪🇸",nm:"Madrid",co:"Spain",sh:"Madrid",ph:"madrid,palace",desc:"Spain's grand capital — world-class art, elegant plazas, late-night energy.",transLAX:420,intra:55,taH:12,taStop:false,pH:1.4,s3:120,s4:195,s5:360,daily:50,taxi:30,
+    acts:[["The Prado","Velázquez & Goya masterpieces",18],["Royal Palace","Europe's largest royal residence",15],["Reina Sofía — Guernica","Picasso's masterpiece",14],["Retiro Park","row a boat — free to roam",0]]},
+  barcelona:{e:"🇪🇸",nm:"Barcelona",co:"Spain",sh:"Barcelona",ph:"sagrada,familia",desc:"Gaudí's surreal architecture, Mediterranean beaches, and Catalan food.",transLAX:420,intra:55,taH:12.5,taStop:false,pH:1.8,s3:130,s4:210,s5:390,daily:52,taxi:35,
+    acts:[["Sagrada Família","Gaudí's basilica — book ahead",30],["Park Güell","mosaic terraces & views",13],["Casa Batlló","Gaudí's wave-house",40],["La Boqueria & Gothic Quarter","market bites, free wander",0]]},
+  paris:{e:"🇫🇷",nm:"Paris",co:"France",sh:"Paris",ph:"eiffel,tower",desc:"The icon — art, boulevards, pastries, and the Eiffel Tower at dusk.",transLAX:430,intra:80,taH:11.5,taStop:false,pH:2.2,s3:180,s4:300,s5:600,daily:78,taxi:55,
+    acts:[["Eiffel Tower summit","top-level lift ticket",35],["The Louvre","Mona Lisa & miles of art",25],["Musée d'Orsay","the great Impressionists",18],["Montmartre & Sacré-Cœur","artists' hill, free",0]]},
+  london:{e:"🇬🇧",nm:"London",co:"England",sh:"London",ph:"london,bigben",desc:"Royal history meets modern buzz — museums, markets, and West End theatre.",transLAX:400,intra:90,taH:11,taStop:false,pH:2.5,s3:200,s4:320,s5:620,daily:72,taxi:45,
+    acts:[["Tower of London","crown jewels",40],["The London Eye","city from 443 ft",40],["A West End show","a proper theatre night",75],["British Museum","Rosetta Stone — free",0]]},
+  amsterdam:{e:"🇳🇱",nm:"Amsterdam",co:"Netherlands",sh:"Amsterdam",ph:"amsterdam,canal",desc:"Canals, bikes, and golden-age art in a famously laid-back city.",transLAX:440,intra:80,taH:11,taStop:false,pH:2.7,s3:180,s4:290,s5:520,daily:74,taxi:45,
+    acts:[["Canal cruise","the city from the water",25],["Van Gogh Museum","biggest collection on earth",26],["Anne Frank House","book weeks ahead",18],["Jordaan & the Nine Streets","wander + shops, free",0]]},
+  rome:{e:"🇮🇹",nm:"Rome",co:"Italy",sh:"Rome",ph:"rome,colosseum",desc:"The Eternal City — ancient ruins, Vatican treasures, unbeatable pasta.",transLAX:450,intra:85,taH:13,taStop:false,pH:2.8,s3:150,s4:250,s5:480,daily:56,taxi:50,
+    acts:[["Colosseum & Forum combo","stand where gladiators did",24],["Vatican & Sistine Chapel","skip-the-line",35],["Borghese Gallery","Bernini sculptures",20],["Trevi & gelato crawl","toss a coin, free",0]]},
+  florence:{e:"🇮🇹",nm:"Florence",co:"Italy",sh:"Florence",ph:"florence,duomo",desc:"Cradle of the Renaissance — Michelangelo, domes, and Tuscan hills.",transLAX:480,intra:90,taH:15.5,taStop:true,pH:2.6,s3:150,s4:240,s5:460,daily:52,taxi:35,
+    acts:[["The Uffizi","Botticelli's Birth of Venus",28],["Climb the Duomo","463 steps, best view",35],["Accademia — David","Michelangelo's giant",18],["Ponte Vecchio sunset","free, then a Tuscan dinner",0]]},
+  venice:{e:"🇮🇹",nm:"Venice",co:"Italy",sh:"Venice",ph:"venice,canal",desc:"Car-free city of canals, palaces, and quiet bridges over green water.",transLAX:470,intra:90,taH:15,taStop:true,pH:2.8,s3:170,s4:280,s5:550,daily:60,taxi:40,
+    acts:[["St. Mark's Basilica + terrace","golden mosaics",17],["Gondola ride","the classic (split between us)",45],["Doge's Palace","secret-itinerary tour",30],["Rialto Market & Burano boat","wander + colorful island",0]]},
+  berlin:{e:"🇩🇪",nm:"Berlin",co:"Germany",sh:"Berlin",ph:"berlin,brandenburg",desc:"Edgy, creative, and steeped in 20th-century history.",transLAX:440,intra:85,taH:14,taStop:true,pH:3.2,s3:140,s4:230,s5:420,daily:56,taxi:35,
+    acts:[["Reichstag glass dome","free, but book ahead",0],["Pergamon / Museum Island","ancient wonders",16],["Third Reich walking tour","guided history",20],["East Side Gallery","Wall-turned-art, free",0]]},
+  munich:{e:"🇩🇪",nm:"Munich",co:"Germany",sh:"Munich",ph:"munich,marienplatz",desc:"Bavaria's polished heart — palaces, parks, and the Alps an hour away.",transLAX:440,intra:95,taH:12,taStop:false,pH:3.0,s3:150,s4:240,s5:440,daily:56,taxi:40,
+    acts:[["Neuschwanstein day trip","the fairytale castle",55],["Nymphenburg Palace","baroque palace & gardens",10],["BMW Welt & Museum","cars & design",12],["Marienplatz & Glockenspiel","old-town clock, free",0]]},
+  zurich:{e:"🇨🇭",nm:"Zurich",co:"Switzerland",sh:"Zurich",ph:"zurich,switzerland",desc:"Pristine lakeside city and gateway to the Swiss Alps.",transLAX:470,intra:110,taH:12.5,taStop:false,pH:2.5,s3:250,s4:400,s5:700,daily:92,taxi:50,
+    acts:[["Lucerne / Mt. Rigi day trip","Alps by train & cable car",70],["Lake Zurich cruise","glide past the shoreline",30],["Lindt Home of Chocolate","tasting included",18],["Old Town & Lindenhof","free wander + city view",0]]},
+  vienna:{e:"🇦🇹",nm:"Vienna",co:"Austria",sh:"Vienna",ph:"vienna,palace",desc:"Imperial palaces, grand opera, and old-world café culture.",transLAX:460,intra:90,taH:14.5,taStop:true,pH:3.2,s3:150,s4:250,s5:470,daily:56,taxi:40,
+    acts:[["Schönbrunn Palace","the Habsburg Versailles",30],["Vienna State Opera","a night at the opera",40],["St. Stephen's tower","climb over the rooftops",6],["Café + Sachertorte","sit like a local",15]]},
+  prague:{e:"🇨🇿",nm:"Prague",co:"Czechia",sh:"Prague",ph:"prague,castle",desc:"Storybook spires, a medieval bridge, and a hilltop castle.",transLAX:460,intra:90,taH:14.5,taStop:true,pH:3.3,s3:110,s4:190,s5:360,daily:44,taxi:30,
+    acts:[["Prague Castle complex","largest ancient castle",18],["Astronomical Clock tower","old-town view",12],["Jewish Quarter & synagogues","moving history",20],["Charles Bridge at dawn","free & magical",0]]},
+  dublin:{e:"🇮🇪",nm:"Dublin",co:"Ireland",sh:"Dublin",ph:"dublin,ireland",desc:"Friendly, literary, green — Georgian streets and wild coast nearby.",transLAX:400,intra:80,taH:10.5,taStop:false,pH:2.2,s3:170,s4:270,s5:500,daily:64,taxi:40,
+    acts:[["Trinity & Book of Kells","1,200-yr-old gospel",20],["EPIC Emigration Museum","Ireland's story, beautifully told",22],["Cliffs of Moher day trip","Ireland's Atlantic edge",55],["Phoenix Park & Dublin Castle","free wander + grounds",0]]},
+  edinburgh:{e:"🏴",nm:"Edinburgh",co:"Scotland",sh:"Edinburgh",ph:"edinburgh,castle",desc:"Dramatic castle, medieval old town, and the Highlands close by.",transLAX:430,intra:90,taH:13,taStop:true,pH:2.8,s3:160,s4:260,s5:480,daily:60,taxi:35,
+    acts:[["Edinburgh Castle","fortress on a crag",22],["Highlands & Loch Ness tour","glens & monster-spotting",60],["Real Mary King's Close","spooky underground streets",25],["Arthur's Seat hike","summit the city, free",0]]},
+  copenhagen:{e:"🇩🇰",nm:"Copenhagen",co:"Denmark",sh:"Copenhagen",ph:"copenhagen,nyhavn",desc:"Design-forward and bike-friendly, with a colorful harbor and palaces.",transLAX:470,intra:95,taH:11.5,taStop:false,pH:3.3,s3:190,s4:320,s5:580,daily:82,taxi:45,
+    acts:[["Tivoli Gardens","historic amusement park",30],["Nyhavn canal tour","rainbow-harbour boat",15],["Rosenborg & crown jewels","royal treasury",17],["Smørrebrød lunch crawl","open-faced sandwiches",25]]},
+  porto:{e:"🇵🇹",nm:"Porto",co:"Portugal",sh:"Porto",ph:"porto,bridge",desc:"Portugal's soulful river city — tiled churches, the Douro, and Lello.",transLAX:430,intra:0,taH:13,taStop:true,pH:1.5,s3:110,s4:190,s5:340,daily:50,taxi:20,
+    acts:[["Douro river cruise","six bridges by boat",20],["Livraria Lello","the storybook bookshop",8],["Clérigos Tower climb","240 steps to a rooftop view",6],["Ribeira & São Bento tiles","free riverside wander",0]]}
+};
+const TOKYO={e:"⛩️",nm:"Tokyo",co:"Japan",sh:"Tokyo",ph:"tokyo,skyline",desc:"Neon megacity where ancient temples meet the future — a perfect quick stopover.",fromEurope:520,toHome:420,euH:14,homeH:11,s3:130,s4:260,s5:520,daily:70,taxi:30,
+  acts:[["teamLab digital-art museum","mind-bending light rooms",32],["Shibuya Sky observation","the famous scramble from above",20],["Senso-ji & Asakusa","temple + street food, free",0],["Tsukiji outer market","sushi breakfast & stalls",0]]};
+
+const ORDER=["lisbon","madrid","barcelona","paris","london","amsterdam","rome","florence","venice","berlin","munich","zurich","vienna","prague","dublin","edinburgh","copenhagen"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW=["S","M","T","W","T","F","S"];
+
+const state={
+  depart:"together",beforeSplit:false,afterSplit:false,tokyo:false,porto:false,
+  a1:"lisbon",a2:"madrid",a1n:2,b1:"florence",b2:"rome",b1n:3,
+  portoPlace:"after",pn:2,tkn:2,endAt:"full",
+  a1t:"s3",a2t:"s3",b1t:"s3",b2t:"s3",pt:"s4",tkt:"s3",
+  share:true,insurance:true,bags:true,esim:true,buffer:false,
+  act:{a1:[],a2:[],b1:[],b2:[],pe:[],tk:[]},
+  open:{a1:false,a2:false,b1:false,b2:false,pe:false,tk:false}
+};
+
+const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+const TIER={s3:"3-star",s4:"4-star",s5:"5-star"};
+const nightly=(c,t)=> state.share ? c[t]/2 : c[t];
+const bookLink=city=>"https://www.booking.com/searchresults.html?ss="+encodeURIComponent(city);
+const photoURL=(tag,seed)=>`https://loremflickr.com/360/220/${tag}?lock=${seed}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+const fmt=d=>MON[d.getMonth()]+" "+d.getDate();
+const fmtDur=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return M?`${H}h ${M}m`:`${H}h`;};
+const keyOf=city=>Object.keys(C).find(k=>C[k]===city);
+const actCost=(slot,city)=> state.act[slot].reduce((a,i)=>a+(city.acts[i]?city.acts[i][2]:0),0);
+const tierForSlot=s=>({a1:state.a1t,a2:state.a2t,b1:state.b1t,b2:state.b2t,pe:state.pt,tk:state.tkt}[s]||"s3");
+
+function normalize(){
+  if(!["before","after"].includes(state.portoPlace)) state.portoPlace="after";
+  const nB=state.beforeSplit?2:1, nA=state.afterSplit?2:1;
+  if(state.porto){const max=state.portoPlace==="before"?4-nB:6-nA; state.pn=Math.min(Math.max(1,state.pn),Math.max(1,max));}
+  const beforeTot=(state.porto&&state.portoPlace==="before")?4-state.pn:4;
+  const afterTot =(state.porto&&state.portoPlace==="after") ?6-state.pn:6;
+  if(state.beforeSplit) state.a1n=Math.min(Math.max(1,state.a1n),beforeTot-1);
+  if(state.afterSplit)  state.b1n=Math.min(Math.max(1,state.b1n),afterTot-1);
+  state.tkn=Math.min(TOKYO_MAX,Math.max(1,state.tkn));
+  return {beforeTot,afterTot};
+}
+
+/* full Jason itinerary as ordered segments, with dates + end-keys */
+function buildSegs(tot){
+  let pb=0,pa=0;
+  if(state.porto){ if(state.portoPlace==="before")pb=state.pn; else pa=state.pn; }
+  const segs=[];
+  (state.beforeSplit?[{k:state.a1,n:state.a1n,slot:"a1"},{k:state.a2,n:tot.beforeTot-state.a1n,slot:"a2"}]:[{k:state.a1,n:tot.beforeTot,slot:"a1"}]).forEach(s=>segs.push({n:s.n,ph:"out",city:C[s.k],slot:s.slot}));
+  if(pb>0) segs.push({n:pb,ph:"porto",city:C.porto,slot:"pe"});
+  segs.push({n:3,ph:"wed",city:C.porto,endKey:"wed"});
+  if(pa>0) segs.push({n:pa,ph:"porto",city:C.porto,slot:"pe",endKey:"porto"});
+  (state.afterSplit?[{k:state.b1,n:state.b1n,slot:"b1"},{k:state.b2,n:tot.afterTot-state.b1n,slot:"b2"}]:[{k:state.b1,n:tot.afterTot,slot:"b1"}]).forEach(s=>segs.push({n:s.n,ph:"home",city:C[s.k],slot:s.slot,endKey:s.slot}));
+  if(state.tokyo) segs.push({n:state.tkn,ph:"jpn",city:TOKYO,slot:"tk",endKey:"tokyo"});
+  let cursor=addDays(new Date(2026,9,8),-4);
+  segs.forEach(sg=>{sg.start=cursor;sg.depart=addDays(cursor,sg.n);cursor=sg.depart;});
+  return segs;
+}
+
+/* flight between two location keys ("HOME","porto","tokyo", or a city key) */
+function hop(a,b,ctx){
+  const lab=x=>x==="porto"?"Porto":x==="tokyo"?"Tokyo":x===ctx.homeNm?ctx.homeNm:C[x].sh;
+  const mk=(c,dur,stop,euro)=>({from:lab(a),to:lab(b),c,dur,stop,euro});
+  if(a===ctx.homeNm){const x=b; return mk(C[x].transLAX+ctx.markup+ctx.dHop, fmtDur(C[x].taH+(ctx.solo?2:0)), C[x].taStop||ctx.solo, false);}
+  if(b===ctx.homeNm){const x=a;
+    if(x==="tokyo") return mk(TOKYO.toHome+(ctx.solo?120:0)+ctx.dHop, fmtDur(TOKYO.homeH+(ctx.solo?3:0)), ctx.solo, false);
+    if(x==="porto") return mk(C.porto.transLAX+ctx.markup+ctx.dHop, fmtDur(C.porto.taH+(ctx.solo?2:0)), true, false);
+    return mk(C[x].transLAX+ctx.markup+ctx.dHop, fmtDur(C[x].taH+(ctx.solo?2:0)), C[x].taStop||ctx.solo, false);}
+  if(a==="tokyo"||b==="tokyo") return mk(TOKYO.fromEurope, fmtDur(TOKYO.euH), true, false);
+  const nonPorto=a==="porto"?b:(b==="porto"?a:b);
+  return mk(C[nonPorto].intra, fmtDur(C[nonPorto].pH), false, true);
+}
+
+function plan(){
+  const tot=normalize();
+  const solo=state.depart==="solo", markup=solo?SMF_PREMIUM:0, dHop=solo?0:LA_HOP, homeNm=solo?"Sacramento":"LA";
+  const ctx={solo,markup,dHop,homeNm};
+
+  const allSegs=buildSegs(tot);
+
+  /* cutoff for Melissa */
+  let cutoff=allSegs.length-1;
+  if(state.endAt && state.endAt!=="full"){const i=allSegs.findIndex(s=>s.endKey===state.endAt); if(i>=0) cutoff=i;}
+  const melissa=allSegs.slice(0,cutoff+1);
+  const jasonOnly=allSegs.slice(cutoff+1);
+  const includedSlots=new Set(melissa.filter(s=>s.slot).map(s=>s.slot));
+
+  /* Melissa flights via node walk */
+  const locs=[];
+  melissa.forEach(s=>{const loc=s.ph==="jpn"?"tokyo":(s.city===C.porto?"porto":keyOf(s.city)); if(locs[locs.length-1]!==loc)locs.push(loc);});
+  const nodes=[homeNm,...locs,homeNm];
+  const mf=[]; for(let i=0;i<nodes.length-1;i++) mf.push(hop(nodes[i],nodes[i+1],ctx));
+  const flightsTotal=mf.reduce((a,l)=>a+l.c,0);
+  const intraHops=mf.filter(l=>l.euro).length;
+
+  /* Jason full legs for connectors */
+  const before=state.beforeSplit?[state.a1,state.a2]:[state.a1];
+  const after =state.afterSplit ?[state.b1,state.b2]:[state.b1];
+  const lastBefore=before[before.length-1], lastAfter=after[after.length-1];
+  const jl={};
+  jl.out=hop(homeNm,before[0],ctx);
+  if(before.length===2) jl.beforeHop=hop(state.a1,state.a2,ctx);
+  jl.toPorto=hop(lastBefore,"porto",ctx);
+  jl.fromPorto=hop("porto",after[0],ctx);
+  if(after.length===2) jl.afterHop=hop(state.b1,state.b2,ctx);
+  if(state.tokyo){jl.toTokyo=hop(lastAfter,"tokyo",ctx); jl.home=hop("tokyo",homeNm,ctx);}
+  else jl.home=hop(lastAfter,homeNm,ctx);
+
+  /* Melissa costs over her segments */
+  let lodging=0,food=0,xfer=PORTO_XFER,actsTotal=0;
+  const lodgeLines=[],foodLines=[],actLines=[];
+  melissa.forEach(s=>{
+    if(s.ph==="wed") return;
+    const t=tierForSlot(s.slot), L=nightly(s.city,t)*s.n, F=s.city.daily*s.n;
+    lodging+=L; food+=F; xfer+=s.city.taxi;
+    lodgeLines.push({l:`${s.city.sh} · ${TIER[t]} · ${s.n} nt`,c:L});
+    foodLines.push({l:`${s.city.sh} · ${s.n} days`,c:F});
+    if(s.slot) state.act[s.slot].forEach(i=>{const a=s.city.acts[i]; if(a){actsTotal+=a[2]; if(a[2]>0)actLines.push({l:`${s.city.sh}: ${a[0]}`,c:a[2]});}});
+  });
+  const tokyoIn=melissa.some(s=>s.ph==="jpn");
+  const insurance=state.insurance?INS_BASE+(tokyoIn?INS_TOKYO:0):0;
+  const bags=state.bags?intraHops*BAG_FEE:0;
+  const esim=state.esim?ESIM_EU+(tokyoIn?ESIM_JP:0):0;
+  const subtotal=flightsTotal+lodging+food+xfer+PORTO_FIX+actsTotal+insurance+bags+esim;
+  const buffer=state.buffer?subtotal*0.15:0, total=subtotal+buffer;
+
+  /* per-stop costs for cards (full config) */
+  const slotCost={};
+  const cfg=[{s:"a1",city:C[state.a1],n:state.beforeSplit?state.a1n:tot.beforeTot}];
+  if(state.beforeSplit) cfg.push({s:"a2",city:C[state.a2],n:tot.beforeTot-state.a1n});
+  cfg.push({s:"b1",city:C[state.b1],n:state.afterSplit?state.b1n:tot.afterTot});
+  if(state.afterSplit) cfg.push({s:"b2",city:C[state.b2],n:tot.afterTot-state.b1n});
+  if(state.porto) cfg.push({s:"pe",city:C.porto,n:state.pn});
+  if(state.tokyo) cfg.push({s:"tk",city:TOKYO,n:state.tkn});
+  cfg.forEach(o=>{const t=tierForSlot(o.s); slotCost[o.s]=nightly(o.city,t)*o.n + o.city.daily*o.n + actCost(o.s,o.city) + o.city.taxi;});
+
+  const melEnd=melissa[melissa.length-1].depart;
+  const melEndLoc=melissa[melissa.length-1];
+
+  return {tot,allSegs,melissa,jasonOnly,cutoff,includedSlots,mf,flightsTotal,intraHops,jl,
+          lodging,food,xfer,actsTotal,lodgeLines,foodLines,actLines,insurance,bags,esim,
+          subtotal,buffer,total,slotCost,solo,homeNm,start:allSegs[0].start,end:allSegs[allSegs.length-1].depart,
+          melEnd,melEndLoc,tokyoIn};
+}
+
+/* ---- builders ---- */
+function legStrip(l){if(!l)return"";return `<div class="leg"><span class="ic">✈️</span><span class="tx"><b>${l.from} → ${l.to}</b><small>≈ ${l.dur} · ${l.stop?"1 stop":"nonstop"} · ~${usd(l.c)}</small></span></div>`;}
+function citySelect(role,sel){return `<select data-role="${role}">${ORDER.map(k=>`<option value="${k}" ${k===sel?"selected":""}>${C[k].e}  ${C[k].nm}, ${C[k].co}</option>`).join("")}</select>`;}
+function tierSeg(field,sel){return `<div class="seg sm" role="group" aria-label="Hotel tier">${["s3","s4","s5"].map(t=>`<button data-seg="${field}" data-val="${t}" aria-pressed="${t===sel}">${TIER[t]}</button>`).join("")}</div>`;}
+function actsBlock(slot,city){
+  const cnt=state.act[slot].length, sub=actCost(slot,city), open=state.open[slot];
+  const head=`<button class="collapse" data-open="${slot}" aria-expanded="${open}"><span>🎟️ Activities${cnt?` · ${cnt} picked`:""}</span><span class="cval ${sub>0?"has":""}">${sub>0?"+ "+usd(sub):(cnt?"included":"choose")} <i>${open?"▲":"▼"}</i></span></button>`;
+  if(!open) return head;
+  return head+`<div class="acts">${city.acts.map((a,i)=>{const on=state.act[slot].includes(i);
+    return `<button class="act ${on?"on":""}" data-actslot="${slot}" data-actidx="${i}" aria-pressed="${on}"><span class="box">${on?"✓":""}</span><span class="an"><b>${a[0]}</b><small>${a[1]}</small></span><span class="ap">${a[2]>0?"+ "+usd(a[2]):"Free"}</span></button>`;}).join("")}</div>`;
+}
+function cityBody(slot,city,tier,nights,nightsHTML,p,subtitle,inc){
+  const est=nightly(city,tier);
+  const cost = inc ? `<span class="v">${usd(p.slotCost[slot]||0)}</span>` : `<span class="v muted">🧳 ${usd(p.slotCost[slot]||0)} · not counted</span>`;
+  return `${inc?"":`<div class="jbadge">🧳 Jason continues here · not in Melissa's total</div>`}
+    <div class="cityhead"><span class="emoji">${city.e}</span><span class="nm">${city.nm}<small>${subtitle||city.co}</small></span></div>
+    <p class="desc">${city.desc}</p>
+    ${slot==="tk"?"":`<div class="field" style="margin-top:0"><span class="flabel">City</span>${citySelect(slot,keyOf(city))}</div>`}
+    ${nightsHTML||""}
+    <div class="field"><span class="flabel">Where we'll sleep</span>${tierSeg(slot+"t",tier)}</div>
+    <div class="hotelrow"><span>${TIER[tier]} · about <span class="est">${usd(est)}</span>/night${state.share?" (your half)":""} × ${nights} nt</span><a href="${bookLink(city.nm)}" target="_blank" rel="noopener">browse&nbsp;→</a></div>
+    ${actsBlock(slot,city)}
+    <div class="legcost"><span class="k">This stop, per person</span>${cost}</div>`;
+}
+function nightsStepper(field,val,min,max,otherLabel,otherVal){
+  return `<div class="field"><span class="flabel">Nights here</span><div class="nightsrow">
+    <div class="stepper"><button data-step="dec" data-field="${field}" ${val<=min?"disabled":""}>−</button><span class="val">${val} night${val>1?"s":""}</span><button data-step="inc" data-field="${field}" ${val>=max?"disabled":""}>+</button></div>
+    <span class="lab">${otherLabel}: <b>${otherVal} night${otherVal>1?"s":""}</b></span></div></div>`;
+}
+function fixedNights(n){return `<div class="field"><span class="flabel">Nights here</span><div class="nightsrow"><span class="lab" style="font-weight:600">${n} night${n>1?"s":""}</span><span class="lab">set above</span></div></div>`;}
+function optRow(field,title,desc,on){return `<label class="opt" for="o_${field}"><div class="tx"><strong>${title}</strong><small>${desc}</small></div><span class="switch"><input type="checkbox" id="o_${field}" data-toggle="${field}" ${on?"checked":""}><span class="slider"></span></span></label>`;}
+function grp(t,total,inner){return `<div class="grp"><div class="gh"><span>${t}</span><span class="gv">${usd(total)}</span></div>${inner}</div>`;}
+function card(inc,inner,extra){return `<div class="card ${inc?"":"jasononly"} ${extra||""}">${inner}</div>`;}
+
+let LAST_PLAN=null;
+function render(){
+  const p=plan(); LAST_PLAN=p;
+  const jt = p.jasonOnly.length? ` · Jason continues to ${p.allSegs[p.allSegs.length-1].city.sh}` : "";
+  document.getElementById("meta").innerHTML=`Melissa: <b>${fmt(p.start)} – ${fmt(p.melEnd)}, 2026</b> · ${Math.round((p.melEnd-p.start)/864e5)} nights${jt}`;
+  let h="";
+
+  h+=`<section><div class="head"><span class="dot">0</span><h2>Getting there</h2></div>
+    <div class="seg" role="group" aria-label="How we fly out"><button data-seg="depart" data-val="together" aria-pressed="${state.depart==="together"}">Fly out together<span class="hint">Melissa SMF→LAX, then w/ Jason</span></button><button data-seg="depart" data-val="solo" aria-pressed="${state.depart==="solo"}">Melissa solo from SMF<span class="hint">connects through a hub</span></button></div>
+    <div class="note">Flying out of <b>LAX together</b> is usually cheaper <em>and</em> more fun — Sacramento has no Europe nonstops, so solo adds a connection + ~${usd(SMF_PREMIUM)} per long flight. "Together" just adds two quick ${usd(LA_HOP)} SMF↔LA hops.</div></section>`;
+
+  h+=`<section><div class="head"><span class="dot">1</span><h2>Before the wedding</h2><span class="when">Oct 4 – 8</span></div>`;
+  h+=legStrip(p.jl.out);
+  if(!state.beforeSplit) h+=card(true,cityBody("a1",C[state.a1],state.a1t,p.tot.beforeTot,"",p,null,true));
+  else{ h+=card(true,cityBody("a1",C[state.a1],state.a1t,state.a1n,nightsStepper("a1n",state.a1n,1,p.tot.beforeTot-1,C[state.a2].sh,p.tot.beforeTot-state.a1n),p,null,true));
+        h+=legStrip(p.jl.beforeHop);
+        h+=card(true,cityBody("a2",C[state.a2],state.a2t,p.tot.beforeTot-state.a1n,fixedNights(p.tot.beforeTot-state.a1n),p,null,true));}
+  h+=`<div style="margin-top:11px"><div class="seg sm" role="group" aria-label="Cities before"><button data-seg="beforeSplit" data-val="0" aria-pressed="${!state.beforeSplit}">One city</button><button data-seg="beforeSplit" data-val="1" aria-pressed="${state.beforeSplit}">Two cities</button></div></div></section>`;
+
+  h+=`<section><div class="head"><span class="dot">2</span><h2>Porto — the wedding</h2><span class="when">Oct 8 – 11</span></div>`;
+  h+=legStrip(p.jl.toPorto);
+  h+=`<div class="card porto"><div class="ph">🥂 Cameron + Monna · room &amp; board at the venue</div><p>Thursday → Sunday, all-in. Bed and meals covered — nothing to add for these days.</p><div class="amt">$350 <span style="font-size:.85rem;font-weight:600;color:#7a6536">/ person · fixed</span></div></div>
+    <label class="opt" for="o_porto"><div class="tx"><strong>🏛️ Add our own nights in Porto</strong><small>Explore the city itself — the Douro, Lello, Ribeira. These come <b>${state.porto?state.portoPlace:"before or after"}</b> the wedding and are taken from that leg, so the core trip stays within the dates.</small></div><span class="switch"><input type="checkbox" id="o_porto" data-toggle="porto" ${state.porto?"checked":""}><span class="slider"></span></span></label>`;
+  if(state.porto){
+    const pmax=state.portoPlace==="before"?4-(state.beforeSplit?2:1):6-(state.afterSplit?2:1);
+    const inc=p.includedSlots.has("pe");
+    h+=card(inc,`${inc?"":`<div class="jbadge">🧳 Jason continues here · not in Melissa's total</div>`}<div class="cityhead"><span class="emoji">🇵🇹</span><span class="nm">Porto<small>Portugal · on our own</small></span></div><p class="desc">${C.porto.desc}</p>
+      <div class="field" style="margin-top:0"><span class="flabel">When</span><div class="seg sm" role="group" aria-label="When in Porto">${["before","after"].map(v=>`<button data-seg="portoPlace" data-val="${v}" aria-pressed="${state.portoPlace===v}">${v[0].toUpperCase()+v.slice(1)} wedding</button>`).join("")}</div></div>
+      <div class="field"><span class="flabel">Extra nights ${state.portoPlace==="before"?"(from the pre-wedding city)":"(from the after-wedding city)"}</span><div class="stepper"><button data-step="dec" data-field="pn" ${state.pn<=1?"disabled":""}>−</button><span class="val">${state.pn} night${state.pn>1?"s":""}</span><button data-step="inc" data-field="pn" ${state.pn>=pmax?"disabled":""}>+</button></div></div>
+      <div class="field"><span class="flabel">Where we'll sleep</span>${tierSeg("pt",state.pt)}</div>
+      <div class="hotelrow"><span>${TIER[state.pt]} · about <span class="est">${usd(nightly(C.porto,state.pt))}</span>/night${state.share?" (your half)":""} × ${state.pn} nt</span><a href="${bookLink("Porto")}" target="_blank" rel="noopener">browse&nbsp;→</a></div>
+      ${actsBlock("pe",C.porto)}
+      <div class="legcost"><span class="k">This stop, per person</span>${inc?`<span class="v">${usd(p.slotCost.pe||0)}</span>`:`<span class="v muted">🧳 ${usd(p.slotCost.pe||0)} · not counted</span>`}</div>`,"porto");
+  }
+  h+=`</section>`;
+
+  h+=`<section><div class="head"><span class="dot">3</span><h2>After the wedding</h2><span class="when">to Oct 17</span></div>`;
+  h+=legStrip(p.jl.fromPorto);
+  if(!state.afterSplit) h+=card(p.includedSlots.has("b1"),cityBody("b1",C[state.b1],state.b1t,p.tot.afterTot,"",p,null,p.includedSlots.has("b1")));
+  else{ h+=card(p.includedSlots.has("b1"),cityBody("b1",C[state.b1],state.b1t,state.b1n,nightsStepper("b1n",state.b1n,1,p.tot.afterTot-1,C[state.b2].sh,p.tot.afterTot-state.b1n),p,null,p.includedSlots.has("b1")));
+        h+=legStrip(p.jl.afterHop);
+        h+=card(p.includedSlots.has("b2"),cityBody("b2",C[state.b2],state.b2t,p.tot.afterTot-state.b1n,fixedNights(p.tot.afterTot-state.b1n),p,null,p.includedSlots.has("b2")));}
+  h+=`<div style="margin-top:11px"><div class="seg sm" role="group" aria-label="Cities after"><button data-seg="afterSplit" data-val="0" aria-pressed="${!state.afterSplit}">One city</button><button data-seg="afterSplit" data-val="1" aria-pressed="${state.afterSplit}">Two cities</button></div></div></section>`;
+
+  h+=`<section><div class="head"><span class="dot">4</span><h2>The long way home <span style="font-weight:500;color:var(--muted);font-size:.8rem">(optional)</span></h2></div>
+    <label class="opt" for="o_tokyo"><div class="tx"><strong>⛩️ Quick Tokyo stopover</strong><small>Circle the planet on the way back — capped at <b>1–3 nights</b> so it adds only a couple days. LAX–Tokyo is cheap in October, so it's <b>barely pricier</b> than flying straight home.</small></div><span class="switch"><input type="checkbox" id="o_tokyo" data-toggle="tokyo" ${state.tokyo?"checked":""}><span class="slider"></span></span></label>`;
+  if(state.tokyo){
+    h+=legStrip(p.jl.toTokyo);
+    const inc=p.includedSlots.has("tk");
+    h+=card(inc,cityBody("tk",TOKYO,state.tkt,state.tkn,`<div class="field"><span class="flabel">Nights in Tokyo (max ${TOKYO_MAX})</span><div class="stepper"><button data-step="dec" data-field="tkn" ${state.tkn<=1?"disabled":""}>−</button><span class="val">${state.tkn} night${state.tkn>1?"s":""}</span><button data-step="inc" data-field="tkn" ${state.tkn>=TOKYO_MAX?"disabled":""}>+</button></div></div>`,p,`Japan · after ${C[state.afterSplit?state.b2:state.b1].sh}`,inc),"tokyo");
+  }
+  h+=legStrip(p.jl.home);
+  h+=`</section>`;
+
+  /* Melissa's portion selector */
+  const opts=p.allSegs.filter(s=>s.endKey);
+  const lastKey=opts.length?opts[opts.length-1].endKey:"wed";
+  const selKey=(state.endAt&&state.endAt!=="full"&&opts.some(o=>o.endKey===state.endAt))?state.endAt:lastKey;
+  const optLabel=(s,isLast)=>{
+    let t = s.endKey==="wed"?"Straight home after the wedding"
+      : s.endKey==="porto"?"After our Porto days"
+      : s.endKey==="tokyo"?"After Tokyo"
+      : "After "+s.city.sh;
+    return `${t} · home ${fmt(s.depart)}${isLast?" (full trip)":""}`;
+  };
+  h+=`<section><div class="head"><span class="dot">5</span><h2>How much does Melissa do?</h2></div>
+    <div class="card"><div class="field" style="margin-top:0"><span class="flabel">✂️ Melissa flies home after</span>
+      <select data-end>${opts.map((s,i)=>`<option value="${s.endKey}" ${s.endKey===selKey?"selected":""}>${optLabel(s,i===opts.length-1)}</option>`).join("")}</select></div>
+      <div class="endhome">${p.jasonOnly.length
+        ? `Melissa flies home from <b>${p.melEndLoc.ph==="wed"||p.melEndLoc.ph==="porto"?"Porto":p.melEndLoc.city.sh}</b> on <b>${fmt(p.melEnd)}</b>. Jason keeps traveling to ${p.jasonOnly.map(s=>s.ph==="jpn"?"Tokyo":s.city.sh).join(", ")} — those stops aren't in her total.`
+        : `Melissa does the <b>whole trip</b> — home ${fmt(p.melEnd)}.`}</div></div></section>`;
+
+  h+=`<section><div class="head"><span class="dot">6</span><h2>Smart extras</h2></div>
+    ${optRow("share","Sharing a room","Splits the nightly hotel rate between us.",state.share)}
+    ${optRow("insurance","Travel insurance","Recommended for a trip this long & far.",state.insurance)}
+    ${optRow("bags","Budget-airline bag fees",`~${usd(BAG_FEE)} × ${p.intraHops} Europe hops.`,state.bags)}
+    ${optRow("esim","Phone data (eSIM)","Maps & translation without roaming.",state.esim)}
+    ${optRow("buffer","Add a 15% safety buffer","Padding for fare swings, taxis, souvenirs.",state.buffer)}</section>`;
+
+  document.getElementById("app").innerHTML=h;
+  document.getElementById("calendar").innerHTML=buildCalendar(p);
+
+  const lines=arr=>arr.map(x=>`<div class="line"><span>${x.l}</span><span class="lv">${usd(x.c)}</span></div>`).join("");
+  let bd="";
+  bd+=grp("✈️ Flights",p.flightsTotal,lines(p.mf.map(l=>({l:`${l.from} → ${l.to}`,c:l.c}))));
+  bd+=grp("🛏️ Lodging",p.lodging,lines(p.lodgeLines));
+  bd+=grp("🍽️ Food & local transit",p.food,lines(p.foodLines));
+  bd+=grp("🎟️ Activities",p.actsTotal,p.actLines.length?lines(p.actLines):`<div class="line"><span>none picked yet — tap a city above</span><span class="lv">$0</span></div>`);
+  bd+=grp("🚕 Airport transfers",p.xfer,`<div class="line"><span>your share of cabs across every stop</span><span class="lv">${usd(p.xfer)}</span></div>`);
+  bd+=grp("🥂 Porto wedding",PORTO_FIX,`<div class="line"><span>room &amp; board, fixed</span><span class="lv">${usd(PORTO_FIX)}</span></div>`);
+  const ex=[];if(p.insurance)ex.push({l:"Travel insurance",c:p.insurance});if(p.bags)ex.push({l:`Bag fees (${p.intraHops} hops)`,c:p.bags});if(p.esim)ex.push({l:"Phone data / eSIM",c:p.esim});if(p.buffer)ex.push({l:"15% safety buffer",c:p.buffer});
+  if(ex.length)bd+=grp("🧰 Extras",p.insurance+p.bags+p.esim+p.buffer,lines(ex));
+  bd+=`<div class="grand"><span class="gk">Melissa's total</span><span class="gvv">${usd(p.total)}</span></div>`;
+  document.getElementById("breakdown").innerHTML=bd;
+
+  document.getElementById("perlabel").textContent="per person · "+(p.solo?"Melissa from SMF":"flying out together");
+  document.getElementById("you").textContent=usd(p.total);
+  document.getElementById("rt").innerHTML= p.jasonOnly.length?`Melissa does ${p.melissa.filter(s=>s.ph!=="wed").length+1} stops`:`both of us together<b>${usd(p.total*2)}</b>`;
+  document.getElementById("disc").textContent="Estimates for October 2026 (shoulder-season rates), pulled June 2026 from public flight & hotel data; activity prices are typical adult admissions and flight times are approximate. Confirm before booking. Photos are representative Creative-Commons images. Edit the CITIES block in the code to change any number.";
+}
+
+function tierForSeg(sg){return tierForSlot(sg.slot);}
+function buildCalendar(p){
+  const map={},PHN={out:"🏙️",porto:"🏛️",wed:"🥂",home:"🏙️",jpn:"⛩️",solo:"🧳"};
+  p.melissa.forEach(sg=>{for(let i=0;i<sg.n;i++){const d=addDays(sg.start,i);map[d.toISOString().slice(0,10)]=sg.ph;}});
+  p.jasonOnly.forEach(sg=>{for(let i=0;i<sg.n;i++){const d=addDays(sg.start,i);map[d.toISOString().slice(0,10)]="solo";}});
+  let html="",y=p.start.getFullYear(),m=p.start.getMonth();
+  const endKey=p.end.getFullYear()*12+p.end.getMonth();
+  while(y*12+m<=endKey){
+    const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+    let cells="";for(let i=0;i<first;i++)cells+=`<div class="cell empty"></div>`;
+    for(let d=1;d<=days;d++){const key=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;const ph=map[key];
+      cells+= ph?`<div class="cell trip ${ph}">${d}<span class="em">${PHN[ph]}</span></div>`:`<div class="cell">${d}</div>`;}
+    html+=`<div class="month"><h3>${MON[m]} ${y}</h3><div class="grid">${DOW.map(x=>`<div class="dow">${x}</div>`).join("")}${cells}</div></div>`;
+    m++;if(m>11){m=0;y++;}
+  }
+  html+=`<div class="legend"><span><i style="background:var(--c-out)"></i>Before wedding</span><span><i style="background:var(--c-porto)"></i>Porto stay</span><span><i style="background:var(--c-wed)"></i>Wedding</span><span><i style="background:var(--c-home)"></i>After wedding</span>${p.tokyoIn?`<span><i style="background:var(--c-jpn)"></i>Tokyo</span>`:""}${p.jasonOnly.length?`<span><i style="background:var(--c-solo)"></i>Jason solo</span>`:""}</div>`;
+
+  let tl="";
+  p.allSegs.forEach((sg,idx)=>{
+    const inMel = idx<=p.cutoff;
+    const c=sg.city,isWed=sg.ph==="wed",nm=isWed?"Porto":c.nm;
+    const sub=isWed?"Cameron + Monna's wedding 🥂":sg.ph==="porto"?"our own time in Porto":sg.ph==="jpn"?"the long way home":c.co;
+    let acts="";
+    if(sg.slot&&state.act[sg.slot]&&state.act[sg.slot].length) acts=`<div class="tacts">${state.act[sg.slot].map(i=>c.acts[i]?c.acts[i][0]:"").filter(Boolean).join(" · ")}</div>`;
+    tl+=`<div class="tcard ${inMel?sg.ph:"solo"}"><div class="photo"><img src="${photoURL(c.ph,idx+5)}" alt="${nm}" loading="lazy" onerror="this.style.display='none'"><span class="pe">${c.e}</span></div>
+      <div class="body"><div class="dchip">${fmt(sg.start)} → ${fmt(sg.depart)} · ${sg.n} night${sg.n>1?"s":""}${inMel?"":" · Jason only"}</div><div class="tnm">${nm}</div><div class="tsub">${sub}${!isWed?" · "+TIER[tierForSeg(sg)]:""}</div>${acts}</div></div>`;
+  });
+  return html+`<div class="tl">${tl}</div>`;
+}
+
+function openSummary(){
+  const p=LAST_PLAN||plan();
+  document.getElementById("sumDates").innerHTML=`${fmt(p.start)} – ${fmt(p.melEnd)}, 2026 · ${Math.round((p.melEnd-p.start)/864e5)} nights`;
+  let rows="";
+  p.melissa.forEach(sg=>{
+    const isWed=sg.ph==="wed",nm=isWed?"Porto · the wedding":sg.city.nm;
+    const extra=isWed?"Cameron + Monna · room & board":(sg.ph==="porto"?"our own time · "+TIER[state.pt]:TIER[tierForSeg(sg)]);
+    rows+=`<div class="srow ${sg.ph}"><div class="sd">${fmt(sg.start)}–${fmt(sg.depart)}</div><div class="si"><b>${sg.city.e} ${nm}</b><small>${sg.n} night${sg.n>1?"s":""} · ${extra}</small></div></div>`;
+  });
+  const how=p.solo?"Melissa flies solo from Sacramento":"Flying out of LAX together";
+  const jnote=p.jasonOnly.length?`<div class="smeta" style="margin-top:8px">🧳 Jason keeps going to ${p.jasonOnly.map(s=>s.ph==="jpn"?"Tokyo":s.city.sh).join(", ")} after Melissa heads home.</div>`:"";
+  document.getElementById("sumBody").innerHTML=`
+    <div class="smeta">✈️ ${how}${p.tokyoIn?" · home the long way via Tokyo 🌍":""}</div>
+    <div style="margin-top:12px">${rows}</div>${jnote}
+    <div class="stot"><span class="sk">Melissa · per person</span><span class="sv">${usd(p.total)}</span></div>
+    ${p.jasonOnly.length?"":`<div class="smeta" style="text-align:right">both of us: <b>${usd(p.total*2)}</b></div>`}
+    <div class="sfine">October 2026 estimate — confirm fares & rooms before booking.</div>`;
+  document.getElementById("modal").classList.add("show");
+}
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-action]");
+  if(a){if(a.dataset.action==="summary")openSummary();if(a.dataset.action==="closeSummary")document.getElementById("modal").classList.remove("show");return;}
+  const op=e.target.closest("[data-open]");
+  if(op){const s=op.dataset.open;state.open[s]=!state.open[s];render();return;}
+  const act=e.target.closest("[data-actslot]");
+  if(act){const sl=act.dataset.actslot,i=+act.dataset.actidx,arr=state.act[sl],k=arr.indexOf(i);k<0?arr.push(i):arr.splice(k,1);render();return;}
+  const seg=e.target.closest("[data-seg]");
+  if(seg){const f=seg.dataset.seg,v=seg.dataset.val;
+    if(f==="depart")state.depart=v;
+    else if(f==="beforeSplit")state.beforeSplit=v==="1";
+    else if(f==="afterSplit")state.afterSplit=v==="1";
+    else state[f]=v;
+    render();return;}
+  const st=e.target.closest("[data-step]");
+  if(st){const f=st.dataset.field,d=st.dataset.step==="inc"?1:-1;
+    if(f==="a1n")state.a1n+=d; if(f==="b1n")state.b1n+=d;
+    if(f==="pn")state.pn=Math.max(1,state.pn+d); if(f==="tkn")state.tkn=Math.min(TOKYO_MAX,Math.max(1,state.tkn+d));
+    render();return;}
+});
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")document.getElementById("modal").classList.remove("show");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("show");});
+document.addEventListener("change",e=>{
+  const es=e.target.closest("select[data-end]");
+  if(es){state.endAt=es.value;render();return;}
+  const sel=e.target.closest("select[data-role]");
+  if(sel){const sl=sel.dataset.role;state[sl]=sel.value;state.act[sl]=[];render();return;}
+  const tog=e.target.closest("[data-toggle]");
+  if(tog){state[tog.dataset.toggle]=tog.checked;render();return;}
+});
+render();
+</script>
+</body>
+</html>
