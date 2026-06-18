@@ -27,7 +27,7 @@
   .sub1{position:relative;font-size:.98rem;color:#cdd3e0;font-weight:600}
   .meta{position:relative;font-size:.85rem;color:#aeb6c8;margin-top:12px;border-top:1px dashed rgba(255,255,255,.18);padding-top:11px}
   .meta b{color:#fff}
-  .summary-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:13px;background:var(--amber);color:#3a2a08;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer}
+  .summary-btn{position:relative;z-index:2;display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:13px;background:var(--amber);color:#3a2a08;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer}
   .summary-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   section{margin-top:18px}
   .head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
@@ -93,6 +93,12 @@
   input:focus-visible+.slider{outline:2px solid var(--sky);outline-offset:2px}
   .endhome{font-size:.85rem;color:var(--ink2);background:#eef4f0;border:1px solid #cfe3d6;border-radius:11px;padding:12px 14px;margin-top:11px}
   .endhome b{color:var(--good)}
+  .mline{margin:13px 0}
+  .mlabel{display:block;font-size:.82rem;font-weight:700;color:var(--ink2);margin-bottom:7px}
+  .mseg button[aria-pressed="true"]{background:var(--coral)}
+  .mseg button:last-child[aria-pressed="true"]{background:var(--good)}
+  .mini{background:#f0ece1;border:1px dashed #c9bfa6;border-radius:12px;padding:12px 14px;font-size:.84rem;color:var(--ink2);margin-top:11px}
+  .mini b{color:var(--ink)}.mini small{display:block;color:var(--muted);font-size:.74rem;margin-top:4px}
   .breakdown{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
   .grp{padding:12px 0;border-bottom:1px solid #efebe0}.grp:last-child{border-bottom:0}
   .grp>.gh{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem}.grp>.gh .gv{font-variant-numeric:tabular-nums}
@@ -192,7 +198,7 @@
    (Google Flights, Expedia, Kayak, hotel indexes). Planning ballpark, not quotes.
    No alcohol-focused activities. Edit values below freely. */
 const SMF_PREMIUM=130, LA_HOP=99, PORTO_FIX=350, PORTO_XFER=20, BAG_FEE=35;
-const INS_BASE=120, INS_TOKYO=40, ESIM_EU=20, ESIM_JP=15, TOKYO_MAX=3;
+const INS_BASE=120, INS_TOKYO=40, ROAM_PER_DAY=10, TOKYO_MAX=3;
 
 const C = {
   lisbon:{e:"🇵🇹",nm:"Lisbon",co:"Portugal",sh:"Lisbon",ph:"lisbon,portugal",desc:"Hilly coastal capital — tiled facades, custard tarts, and yellow trams.",transLAX:430,intra:45,taH:12,taStop:false,pH:1.4,s3:120,s4:200,s5:360,daily:50,taxi:20,
@@ -241,9 +247,9 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const state={
   depart:"together",beforeSplit:false,afterSplit:false,tokyo:false,porto:false,
   a1:"lisbon",a2:"madrid",a1n:2,b1:"florence",b2:"rome",b1n:3,
-  portoPlace:"after",pn:2,tkn:2,endAt:"full",
+  portoPlace:"after",pn:2,tkn:2,ms:99,
   a1t:"s3",a2t:"s3",b1t:"s3",b2t:"s3",pt:"s4",tkt:"s3",
-  share:true,insurance:true,bags:true,esim:true,buffer:false,
+  share:true,insurance:true,buffer:false,
   act:{a1:[],a2:[],b1:[],b2:[],pe:[],tk:[]},
   open:{a1:false,a2:false,b1:false,b2:false,pe:false,tk:false}
 };
@@ -299,7 +305,7 @@ function hop(a,b,ctx){
     return mk(C[x].transLAX+ctx.markup+ctx.dHop, fmtDur(C[x].taH+(ctx.solo?2:0)), C[x].taStop||ctx.solo, false);}
   if(a==="tokyo"||b==="tokyo") return mk(TOKYO.fromEurope, fmtDur(TOKYO.euH), true, false);
   const nonPorto=a==="porto"?b:(b==="porto"?a:b);
-  return mk(C[nonPorto].intra, fmtDur(C[nonPorto].pH), false, true);
+  return mk(C[nonPorto].intra+BAG_FEE, fmtDur(C[nonPorto].pH), false, true);
 }
 
 function plan(){
@@ -309,9 +315,16 @@ function plan(){
 
   const allSegs=buildSegs(tot);
 
-  /* cutoff for Melissa */
-  let cutoff=allSegs.length-1;
-  if(state.endAt && state.endAt!=="full"){const i=allSegs.findIndex(s=>s.endKey===state.endAt); if(i>=0) cutoff=i;}
+  /* Melissa cutoff via mlevel ms: 0=home after wedding(+Porto days), 1..ac=after-cities done, ac+1=continued (eligible for Tokyo) */
+  const afterCitySegs=[]; let tokyoSeg=-1,wedSeg=-1,portoAfterSeg=-1;
+  allSegs.forEach((s,i)=>{ if(s.slot==="b1"||s.slot==="b2")afterCitySegs.push(i); if(s.ph==="jpn")tokyoSeg=i; if(s.ph==="wed")wedSeg=i; if(s.ph==="porto"&&s.endKey==="porto")portoAfterSeg=i; });
+  const ac=afterCitySegs.length;
+  const alwaysEnd=portoAfterSeg>=0?portoAfterSeg:wedSeg;
+  const ms=Math.min(Math.max(0,state.ms),ac+1);
+  let cutoff;
+  if(ms===0) cutoff=alwaysEnd;
+  else if(ms<=ac) cutoff=afterCitySegs[ms-1];
+  else cutoff=(state.tokyo&&tokyoSeg>=0)?tokyoSeg:afterCitySegs[ac-1];
   const melissa=allSegs.slice(0,cutoff+1);
   const jasonOnly=allSegs.slice(cutoff+1);
   const includedSlots=new Set(melissa.filter(s=>s.slot).map(s=>s.slot));
@@ -350,9 +363,9 @@ function plan(){
   });
   const tokyoIn=melissa.some(s=>s.ph==="jpn");
   const insurance=state.insurance?INS_BASE+(tokyoIn?INS_TOKYO:0):0;
-  const bags=state.bags?intraHops*BAG_FEE:0;
-  const esim=state.esim?ESIM_EU+(tokyoIn?ESIM_JP:0):0;
-  const subtotal=flightsTotal+lodging+food+xfer+PORTO_FIX+actsTotal+insurance+bags+esim;
+  const days=Math.max(1,Math.round((melissa[melissa.length-1].depart-allSegs[0].start)/864e5));
+  const roaming=ROAM_PER_DAY*days;
+  const subtotal=flightsTotal+lodging+food+xfer+PORTO_FIX+actsTotal+insurance+roaming;
   const buffer=state.buffer?subtotal*0.15:0, total=subtotal+buffer;
 
   /* per-stop costs for cards (full config) */
@@ -368,8 +381,8 @@ function plan(){
   const melEnd=melissa[melissa.length-1].depart;
   const melEndLoc=melissa[melissa.length-1];
 
-  return {tot,allSegs,melissa,jasonOnly,cutoff,includedSlots,mf,flightsTotal,intraHops,jl,
-          lodging,food,xfer,actsTotal,lodgeLines,foodLines,actLines,insurance,bags,esim,
+  return {tot,allSegs,melissa,jasonOnly,cutoff,includedSlots,mf,flightsTotal,intraHops,jl,ms,ac,
+          lodging,food,xfer,actsTotal,lodgeLines,foodLines,actLines,insurance,roaming,days,
           subtotal,buffer,total,slotCost,solo,homeNm,start:allSegs[0].start,end:allSegs[allSegs.length-1].depart,
           melEnd,melEndLoc,tokyoIn};
 }
@@ -444,47 +457,50 @@ function render(){
   }
   h+=`</section>`;
 
-  h+=`<section><div class="head"><span class="dot">3</span><h2>After the wedding</h2><span class="when">to Oct 17</span></div>`;
-  h+=legStrip(p.jl.fromPorto);
-  if(!state.afterSplit) h+=card(p.includedSlots.has("b1"),cityBody("b1",C[state.b1],state.b1t,p.tot.afterTot,"",p,null,p.includedSlots.has("b1")));
-  else{ h+=card(p.includedSlots.has("b1"),cityBody("b1",C[state.b1],state.b1t,state.b1n,nightsStepper("b1n",state.b1n,1,p.tot.afterTot-1,C[state.b2].sh,p.tot.afterTot-state.b1n),p,null,p.includedSlots.has("b1")));
-        h+=legStrip(p.jl.afterHop);
-        h+=card(p.includedSlots.has("b2"),cityBody("b2",C[state.b2],state.b2t,p.tot.afterTot-state.b1n,fixedNights(p.tot.afterTot-state.b1n),p,null,p.includedSlots.has("b2")));}
-  h+=`<div style="margin-top:11px"><div class="seg sm" role="group" aria-label="Cities after"><button data-seg="afterSplit" data-val="0" aria-pressed="${!state.afterSplit}">One city</button><button data-seg="afterSplit" data-val="1" aria-pressed="${state.afterSplit}">Two cities</button></div></div></section>`;
+  /* ---- After the wedding: progressive "head home / keep traveling" chain ---- */
+  const ac=p.ac, ms=p.ms;
+  const afterCityObj=(idx)=> idx===0
+    ? {slot:"b1",city:C[state.b1],t:state.b1t,n:state.afterSplit?state.b1n:p.tot.afterTot,nh:state.afterSplit?nightsStepper("b1n",state.b1n,1,p.tot.afterTot-1,C[state.b2].sh,p.tot.afterTot-state.b1n):""}
+    : {slot:"b2",city:C[state.b2],t:state.b2t,n:p.tot.afterTot-state.b1n,nh:fixedNights(p.tot.afterTot-state.b1n)};
+  const flightInto=(idx)=> idx===0?p.jl.fromPorto:p.jl.afterHop;
+  const boundary=(k,toPit)=>`<div class="mline"><span class="mlabel">✈️ Melissa — head home, or keep traveling with Jason?</span><div class="seg sm mseg" role="group" aria-label="Melissa's plan"><button data-ms="${k}" aria-pressed="${ms===k}">🏠 Head home</button><button data-ms="${k+1}" aria-pressed="${ms>k}">🧳 Keep traveling${toPit?" →":""}</button></div></div>`;
 
-  h+=`<section><div class="head"><span class="dot">4</span><h2>The long way home <span style="font-weight:500;color:var(--muted);font-size:.8rem">(optional)</span></h2></div>
-    <label class="opt" for="o_tokyo"><div class="tx"><strong>⛩️ Quick Tokyo stopover</strong><small>Circle the planet on the way back — capped at <b>1–3 nights</b> so it adds only a couple days. LAX–Tokyo is cheap in October, so it's <b>barely pricier</b> than flying straight home.</small></div><span class="switch"><input type="checkbox" id="o_tokyo" data-toggle="tokyo" ${state.tokyo?"checked":""}><span class="slider"></span></span></label>`;
-  if(state.tokyo){
-    h+=legStrip(p.jl.toTokyo);
-    const inc=p.includedSlots.has("tk");
-    h+=card(inc,cityBody("tk",TOKYO,state.tkt,state.tkn,`<div class="field"><span class="flabel">Nights in Tokyo (max ${TOKYO_MAX})</span><div class="stepper"><button data-step="dec" data-field="tkn" ${state.tkn<=1?"disabled":""}>−</button><span class="val">${state.tkn} night${state.tkn>1?"s":""}</span><button data-step="inc" data-field="tkn" ${state.tkn>=TOKYO_MAX?"disabled":""}>+</button></div></div>`,p,`Japan · after ${C[state.afterSplit?state.b2:state.b1].sh}`,inc),"tokyo");
+  h+=`<section><div class="head"><span class="dot">3</span><h2>After the wedding</h2><span class="when">to Oct 17</span></div>`;
+  h+=`<div class="seg sm" role="group" aria-label="Cities after" style="margin-bottom:6px"><button data-seg="afterSplit" data-val="0" aria-pressed="${!state.afterSplit}">One city</button><button data-seg="afterSplit" data-val="1" aria-pressed="${state.afterSplit}">Two cities</button></div>`;
+  h+=boundary(0, ac===1);
+  for(let i=0;i<ac;i++){
+    if(ms>i){
+      h+=legStrip(flightInto(i));
+      const o=afterCityObj(i);
+      h+=card(true,cityBody(o.slot,o.city,o.t,o.n,o.nh,p,null,true));
+      h+=boundary(i+1, i+1===ac);
+    } else {
+      const rest=[]; for(let j=i;j<ac;j++)rest.push(afterCityObj(j).city.sh);
+      h+=`<div class="mini">🧳 Jason keeps traveling to <b>${rest.join(", ")}</b> — minimized, not in Melissa's total.<small>Flip Melissa back to “keep traveling” to edit these stops.</small></div>`;
+      break;
+    }
   }
-  h+=legStrip(p.jl.home);
   h+=`</section>`;
 
-  /* Melissa's portion selector */
-  const opts=p.allSegs.filter(s=>s.endKey);
-  const lastKey=opts.length?opts[opts.length-1].endKey:"wed";
-  const selKey=(state.endAt&&state.endAt!=="full"&&opts.some(o=>o.endKey===state.endAt))?state.endAt:lastKey;
-  const optLabel=(s,isLast)=>{
-    let t = s.endKey==="wed"?"Straight home after the wedding"
-      : s.endKey==="porto"?"After our Porto days"
-      : s.endKey==="tokyo"?"After Tokyo"
-      : "After "+s.city.sh;
-    return `${t} · home ${fmt(s.depart)}${isLast?" (full trip)":""}`;
-  };
-  h+=`<section><div class="head"><span class="dot">5</span><h2>How much does Melissa do?</h2></div>
-    <div class="card"><div class="field" style="margin-top:0"><span class="flabel">✂️ Melissa flies home after</span>
-      <select data-end>${opts.map((s,i)=>`<option value="${s.endKey}" ${s.endKey===selKey?"selected":""}>${optLabel(s,i===opts.length-1)}</option>`).join("")}</select></div>
-      <div class="endhome">${p.jasonOnly.length
-        ? `Melissa flies home from <b>${p.melEndLoc.ph==="wed"||p.melEndLoc.ph==="porto"?"Porto":p.melEndLoc.city.sh}</b> on <b>${fmt(p.melEnd)}</b>. Jason keeps traveling to ${p.jasonOnly.map(s=>s.ph==="jpn"?"Tokyo":s.city.sh).join(", ")} — those stops aren't in her total.`
-        : `Melissa does the <b>whole trip</b> — home ${fmt(p.melEnd)}.`}</div></div></section>`;
+  /* ---- Insane pitstop (Tokyo) ---- */
+  h+=`<section><div class="head"><span class="dot">4</span><h2>😜 Insane pitstop?</h2></div>
+    <label class="opt" for="o_tokyo"><div class="tx"><strong>⛩️ Add Tokyo on the way home</strong><small>Circle the planet — capped at <b>1–3 nights</b>, barely pricier than flying straight home. Melissa only does it if she keeps traveling the whole way.</small></div><span class="switch"><input type="checkbox" id="o_tokyo" data-toggle="tokyo" ${state.tokyo?"checked":""}><span class="slider"></span></span></label>`;
+  if(state.tokyo){
+    const inc=(ms===ac+1);
+    h+=legStrip(p.jl.toTokyo);
+    h+=card(inc,cityBody("tk",TOKYO,state.tkt,state.tkn,`<div class="field"><span class="flabel">Nights in Tokyo (max ${TOKYO_MAX})</span><div class="stepper"><button data-step="dec" data-field="tkn" ${state.tkn<=1?"disabled":""}>−</button><span class="val">${state.tkn} night${state.tkn>1?"s":""}</span><button data-step="inc" data-field="tkn" ${state.tkn>=TOKYO_MAX?"disabled":""}>+</button></div></div>`,p,`Japan · after ${C[state.afterSplit?state.b2:state.b1].sh}`,inc),"tokyo");
+  }
+  h+=`</section>`;
 
-  h+=`<section><div class="head"><span class="dot">6</span><h2>Smart extras</h2></div>
-    ${optRow("share","Sharing a room","Splits the nightly hotel rate between us.",state.share)}
+  /* ---- The flight home ---- */
+  h+=`<section><div class="head"><span class="dot">✈️</span><h2>The flight home</h2></div>`;
+  h+=legStrip(p.jl.home);
+  if(p.jasonOnly.length) h+=`<div class="mini" style="margin-top:0">That's Jason's final leg. Melissa flies home earlier from <b>${p.melEndLoc.ph==="wed"||p.melEndLoc.ph==="porto"?"Porto":p.melEndLoc.city.sh}</b> on <b>${fmt(p.melEnd)}</b> — her flights are in the breakdown below.</div>`;
+  h+=`</section>`;
+
+  h+=`<section><div class="head"><span class="dot">5</span><h2>Smart extras</h2></div>
     ${optRow("insurance","Travel insurance","Recommended for a trip this long & far.",state.insurance)}
-    ${optRow("bags","Budget-airline bag fees",`~${usd(BAG_FEE)} × ${p.intraHops} Europe hops.`,state.bags)}
-    ${optRow("esim","Phone data (eSIM)","Maps & translation without roaming.",state.esim)}
+    <div class="opt"><div class="tx"><strong>📱 Phone roaming · included</strong><small>~${usd(ROAM_PER_DAY)}/day international roaming, already baked into the total.</small></div></div>
     ${optRow("buffer","Add a 15% safety buffer","Padding for fare swings, taxis, souvenirs.",state.buffer)}</section>`;
 
   document.getElementById("app").innerHTML=h;
@@ -498,8 +514,8 @@ function render(){
   bd+=grp("🎟️ Activities",p.actsTotal,p.actLines.length?lines(p.actLines):`<div class="line"><span>none picked yet — tap a city above</span><span class="lv">$0</span></div>`);
   bd+=grp("🚕 Airport transfers",p.xfer,`<div class="line"><span>your share of cabs across every stop</span><span class="lv">${usd(p.xfer)}</span></div>`);
   bd+=grp("🥂 Porto wedding",PORTO_FIX,`<div class="line"><span>room &amp; board, fixed</span><span class="lv">${usd(PORTO_FIX)}</span></div>`);
-  const ex=[];if(p.insurance)ex.push({l:"Travel insurance",c:p.insurance});if(p.bags)ex.push({l:`Bag fees (${p.intraHops} hops)`,c:p.bags});if(p.esim)ex.push({l:"Phone data / eSIM",c:p.esim});if(p.buffer)ex.push({l:"15% safety buffer",c:p.buffer});
-  if(ex.length)bd+=grp("🧰 Extras",p.insurance+p.bags+p.esim+p.buffer,lines(ex));
+  const ex=[];if(p.insurance)ex.push({l:"Travel insurance",c:p.insurance});ex.push({l:`Phone roaming (~${usd(ROAM_PER_DAY)}/day × ${p.days})`,c:p.roaming});if(p.buffer)ex.push({l:"15% safety buffer",c:p.buffer});
+  bd+=grp("🧰 Extras",p.insurance+p.roaming+p.buffer,lines(ex));
   bd+=`<div class="grand"><span class="gk">Melissa's total</span><span class="gvv">${usd(p.total)}</span></div>`;
   document.getElementById("breakdown").innerHTML=bd;
 
@@ -511,26 +527,31 @@ function render(){
 
 function tierForSeg(sg){return tierForSlot(sg.slot);}
 function buildCalendar(p){
-  const map={},PHN={out:"🏙️",porto:"🏛️",wed:"🥂",home:"🏙️",jpn:"⛩️",solo:"🧳"};
-  p.melissa.forEach(sg=>{for(let i=0;i<sg.n;i++){const d=addDays(sg.start,i);map[d.toISOString().slice(0,10)]=sg.ph;}});
-  p.jasonOnly.forEach(sg=>{for(let i=0;i<sg.n;i++){const d=addDays(sg.start,i);map[d.toISOString().slice(0,10)]="solo";}});
+  const PALETTE=["#2f7d8c","#e6a335","#d9614a","#6f5aa6","#3f7a4f","#c0455b","#3a6ea5","#b5793f"];
+  const labelOf=sg=>sg.ph==="jpn"?"Tokyo":(sg.city===C.porto?"Porto":sg.city.sh);
+  const emojiOf=sg=>sg.ph==="jpn"?"⛩️":(sg.city===C.porto?"🇵🇹":sg.city.e);
+  const cmap=[],cidx={};
+  p.allSegs.forEach(sg=>{const L=labelOf(sg); if(!(L in cidx)){cidx[L]=cmap.length;cmap.push({label:L,emoji:emojiOf(sg),color:PALETTE[cmap.length%PALETTE.length]});}});
+  const map={};
+  const paint=(arr,solo)=>arr.forEach(sg=>{const cc=cmap[cidx[labelOf(sg)]];for(let i=0;i<sg.n;i++){const d=addDays(sg.start,i);map[d.toISOString().slice(0,10)]={color:cc.color,emoji:sg.ph==="wed"?"🥂":cc.emoji,solo};}});
+  paint(p.melissa,false); paint(p.jasonOnly,true);
   let html="",y=p.start.getFullYear(),m=p.start.getMonth();
-  const endKey=p.end.getFullYear()*12+p.end.getMonth();
-  while(y*12+m<=endKey){
+  const endK=p.end.getFullYear()*12+p.end.getMonth();
+  while(y*12+m<=endK){
     const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
     let cells="";for(let i=0;i<first;i++)cells+=`<div class="cell empty"></div>`;
-    for(let d=1;d<=days;d++){const key=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;const ph=map[key];
-      cells+= ph?`<div class="cell trip ${ph}">${d}<span class="em">${PHN[ph]}</span></div>`:`<div class="cell">${d}</div>`;}
+    for(let d=1;d<=days;d++){const key=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;const hit=map[key];
+      cells+= hit?`<div class="cell trip" style="background:${hit.color}${hit.solo?";opacity:.45":""}">${d}<span class="em">${hit.emoji}</span></div>`:`<div class="cell">${d}</div>`;}
     html+=`<div class="month"><h3>${MON[m]} ${y}</h3><div class="grid">${DOW.map(x=>`<div class="dow">${x}</div>`).join("")}${cells}</div></div>`;
     m++;if(m>11){m=0;y++;}
   }
-  html+=`<div class="legend"><span><i style="background:var(--c-out)"></i>Before wedding</span><span><i style="background:var(--c-porto)"></i>Porto stay</span><span><i style="background:var(--c-wed)"></i>Wedding</span><span><i style="background:var(--c-home)"></i>After wedding</span>${p.tokyoIn?`<span><i style="background:var(--c-jpn)"></i>Tokyo</span>`:""}${p.jasonOnly.length?`<span><i style="background:var(--c-solo)"></i>Jason solo</span>`:""}</div>`;
+  html+=`<div class="legend">${cmap.map(c=>`<span><i style="background:${c.color}"></i>${c.emoji} ${c.label}</span>`).join("")}${p.jasonOnly.length?`<span style="opacity:.6"><i style="background:#9a937f"></i>faded = Jason solo</span>`:""}</div>`;
 
   let tl="";
   p.allSegs.forEach((sg,idx)=>{
-    const inMel = idx<=p.cutoff;
+    const inMel=idx<=p.cutoff;
     const c=sg.city,isWed=sg.ph==="wed",nm=isWed?"Porto":c.nm;
-    const sub=isWed?"Cameron + Monna's wedding 🥂":sg.ph==="porto"?"our own time in Porto":sg.ph==="jpn"?"the long way home":c.co;
+    const sub=isWed?"Cameron + Monna's wedding 🥂":sg.ph==="porto"?"our own time in Porto":sg.ph==="jpn"?"the insane pitstop":c.co;
     let acts="";
     if(sg.slot&&state.act[sg.slot]&&state.act[sg.slot].length) acts=`<div class="tacts">${state.act[sg.slot].map(i=>c.acts[i]?c.acts[i][0]:"").filter(Boolean).join(" · ")}</div>`;
     tl+=`<div class="tcard ${inMel?sg.ph:"solo"}"><div class="photo"><img src="${photoURL(c.ph,idx+5)}" alt="${nm}" loading="lazy" onerror="this.style.display='none'"><span class="pe">${c.e}</span></div>
@@ -566,6 +587,8 @@ document.addEventListener("click",e=>{
   if(op){const s=op.dataset.open;state.open[s]=!state.open[s];render();return;}
   const act=e.target.closest("[data-actslot]");
   if(act){const sl=act.dataset.actslot,i=+act.dataset.actidx,arr=state.act[sl],k=arr.indexOf(i);k<0?arr.push(i):arr.splice(k,1);render();return;}
+  const msb=e.target.closest("[data-ms]");
+  if(msb){state.ms=+msb.dataset.ms;render();return;}
   const seg=e.target.closest("[data-seg]");
   if(seg){const f=seg.dataset.seg,v=seg.dataset.val;
     if(f==="depart")state.depart=v;
@@ -582,8 +605,6 @@ document.addEventListener("click",e=>{
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")document.getElementById("modal").classList.remove("show");});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("show");});
 document.addEventListener("change",e=>{
-  const es=e.target.closest("select[data-end]");
-  if(es){state.endAt=es.value;render();return;}
   const sel=e.target.closest("select[data-role]");
   if(sel){const sl=sel.dataset.role;state[sl]=sel.value;state.act[sl]=[];render();return;}
   const tog=e.target.closest("[data-toggle]");
